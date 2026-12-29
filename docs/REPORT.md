@@ -148,12 +148,13 @@ header-encoded slot indices and unit offsets, and cyclic `enframe` slot offsets.
 1. Rich Felker and musl contributors, *musl libc v1.2.6*, MIT License, <https://musl.libc.org/>
    (official release tarball <https://musl.libc.org/releases/musl-1.2.6.tar.gz>; mirror pinned at
    <https://github.com/kraj/musl/tree/v1.2.6>, commit `9fa28ece75d8a2191de7c5bb53bed224c5947417`).
-2. Qualys Security Advisory / musl mailing list, *CVE-2025-26519: Out-of-bounds write in musl iconv
-   EUC-KR to UTF-8 conversion*, February 2025, <https://www.openwall.com/lists/musl/2025/02/13/1>.
-3. Rich Felker / musl mailing list, *CVE-2020-28928: Buffer overflow in musl wcsnrtombs*,
-   November 2020, <https://www.openwall.com/lists/musl/2020/11/20/4>.
-4. Rich Felker / musl mailing list, *CVE-2017-15650: DNS response parsing bounds in musl*,
-   October 2017, <https://www.openwall.com/lists/musl/2017/10/19/1>.
+2. Rich Felker / musl mailing list (discovery by Nick Wellnhofer), *CVE-2025-26519: musl libc:
+   input-controlled out-of-bounds write primitive in iconv()*, February 2025,
+   <https://www.openwall.com/lists/musl/2025/02/13/1>.
+3. Rich Felker / oss-security mailing list, *CVE-2020-28928: musl libc: wcsnrtombs destination
+   buffer overflow*, November 2020, <https://www.openwall.com/lists/oss-security/2020/11/20/4>.
+4. Rich Felker / musl mailing list, *musl 1.1.17 released (CVE-2017-15650 DNS response parsing
+   fix)*, October 2017, <https://www.openwall.com/lists/musl/2017/10/19/1>.
 5. F. Yergeau, *UTF-8, a transformation format of ISO 10646*, IETF RFC 3629, November 2003,
    <https://datatracker.ietf.org/doc/html/rfc3629>.
 6. P. Mockapetris, *Domain Names - Implementation and Specification*, IETF RFC 1035, November 1987,

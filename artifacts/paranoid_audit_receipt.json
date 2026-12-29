@@ -16,11 +16,9 @@
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.37.0"
   ],
-  "repos_root": "<ReposRoot>",
-  "site_root": "<ReposRoot>\\jordanendres.com",
   "include_staging": true,
   "online": false,
-  "duration_ms": 38657,
+  "duration_ms": 8946,
   "total_repos": 1,
   "failed_repos": 0,
   "repos": [
@@ -31,7 +29,7 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 105,
+      "sha256_count": 109,
       "sha256_written": true,
       "ux_checked": true,
       "ux_clean": true,
@@ -81,7 +79,7 @@
         "trust_critical_count": 0,
         "cli_driver_only_count": 0,
         "readonly_verified": true,
-        "duration_ms": 17156
+        "duration_ms": 2821
       },
       "trust_profile": {
         "checking_class": "C3",
