@@ -1,0 +1,11 @@
+--- a/src/multibyte/mbrtowc.c
++++ b/src/multibyte/mbrtowc.c
+@@ -27,7 +27,7 @@
+ 	}
+ 
+ 	if (n) {
+-		if (OOB(c,*s)) goto ilseq;
++		if (*s-0x80u >= 0x40) goto ilseq;
+ loop:
+ 		c = c<<6 | *s++-0x80; n--;
+ 		if (!(c&(1U<<31))) {

@@ -1,0 +1,94 @@
+{
+  "schema_version": "musl-c11-parity-receipt-v1",
+  "project": "MuslCodeCert",
+  "upstream_target": "musl v1.2.6",
+  "upstream_commit": "9fa28ece75d8a2191de7c5bb53bed224c5947417",
+  "compiler": "gcc 13.3.0 -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer",
+  "golden_vectors_sha256": "14be03982d9338a77dacd7a42383a70e85470d3d824f7740dd6eb90708c046e2",
+  "total_vectors": 160,
+  "matched_vectors": 160,
+  "mismatches": [],
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "asan_ubsan_errors": 0,
+  "zero_day_embargo_triggered": false,
+  "verdict": "PASS_EXACT_PARITY",
+  "per_case": {
+    "B1": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B2": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B3": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B4": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B5": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B6": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B7": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    },
+    "B8": {
+      "total": 20,
+      "matched": 20,
+      "accept": 10,
+      "reject": 10
+    }
+  },
+  "harness_binaries": {
+    "c/golden_vectors_parity": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8"
+    ]
+  },
+  "boundary_tiers": {
+    "linked_musl_unit": [
+      "B1",
+      "B2",
+      "B7",
+      "B8"
+    ],
+    "linked_mallocng_whitebox": [
+      "B3",
+      "B4",
+      "B5"
+    ],
+    "extracted_ldso_slice": [
+      "B6"
+    ]
+  }
+}

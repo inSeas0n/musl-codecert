@@ -1,0 +1,76 @@
+{
+  "schema_version": "musl-upstream-pin-v1",
+  "project": "musl",
+  "git_url": "https://github.com/kraj/musl.git",
+  "tag": "v1.2.6",
+  "commit": "9fa28ece75d8a2191de7c5bb53bed224c5947417",
+  "license": "MIT",
+  "official_tarball_url": "https://musl.libc.org/releases/musl-1.2.6.tar.gz",
+  "official_tarball_bytes": 1082499,
+  "official_tarball_sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+  "tarball_cross_verify": {
+    "files_checked": 2660,
+    "mismatches": 0,
+    "missing_in_git": 0,
+    "lf_bit_exact_match": true
+  },
+  "file_count": 14,
+  "files": {
+    "ldso/dynlink.c": {
+      "bytes_lf": 67732,
+      "sha256_lf": "a12efe3464982f83fab5da801b61d4124f0f6c836db8eae90862914aa22b5b38"
+    },
+    "src/locale/iconv.c": {
+      "bytes_lf": 15165,
+      "sha256_lf": "84bdddca954b137f0bd4ae2e81f26fcfe0e174eb23193cd4e5543a1b31526ee9"
+    },
+    "src/malloc/mallocng/free.c": {
+      "bytes_lf": 3885,
+      "sha256_lf": "c8c06d9847b3cfce57fd1067e8c886370bdfb81c0d198573871721b20a7e817b"
+    },
+    "src/malloc/mallocng/malloc.c": {
+      "bytes_lf": 9902,
+      "sha256_lf": "ea50e97cccc60331d7306f6226949d2af94797ce2d39d474d226aa53cfb830d3"
+    },
+    "src/malloc/mallocng/meta.h": {
+      "bytes_lf": 6239,
+      "sha256_lf": "42865d840d0724b6925d79dc5bc5a8595a67b19466cfd16dff903586211d0fe7"
+    },
+    "src/multibyte/internal.c": {
+      "bytes_lf": 931,
+      "sha256_lf": "925f6ac1d116631148076f868700689913ab6c2040b21be16d3abefa598514bd"
+    },
+    "src/multibyte/internal.h": {
+      "bytes_lf": 777,
+      "sha256_lf": "e5ba77a0870b47c515e610827fe4a62842ec9c7a8e04edd6ece3498495e22a83"
+    },
+    "src/multibyte/mbrtowc.c": {
+      "bytes_lf": 951,
+      "sha256_lf": "5e54562b56d55cee9ffafd42bc37bee9428610f657e001c0905153ed698fe43d"
+    },
+    "src/multibyte/mbtowc.c": {
+      "bytes_lf": 970,
+      "sha256_lf": "ae0d9e5879735862a5c2cf65c32af8e6c4a4bb695bfcd269fef1cd3ab0be2656"
+    },
+    "src/multibyte/wcrtomb.c": {
+      "bytes_lf": 810,
+      "sha256_lf": "a8f5bfa624c88f1e3214bcd46d909fb9c5b172ac9b634fb32a101161ab680693"
+    },
+    "src/multibyte/wcsnrtombs.c": {
+      "bytes_lf": 597,
+      "sha256_lf": "692b0daf62c9db77c6b67a35f10481be16841df458e7041df643e94a154f5796"
+    },
+    "src/multibyte/wctomb.c": {
+      "bytes_lf": 122,
+      "sha256_lf": "046e38f206c7203d0b1295dcdcd3080e3b1c335ff2e1433f0626066a73e8befc"
+    },
+    "src/network/dn_expand.c": {
+      "bytes_lf": 875,
+      "sha256_lf": "65f33dceff184f13aa3f9a6d5617d1ef5c33ae144c8b0940c9a4265a51bac463"
+    },
+    "src/network/dns_parse.c": {
+      "bytes_lf": 731,
+      "sha256_lf": "96f686c4f906d1a69d660797c35d1f2e80089c417c15ed655b0401ec33c10c31"
+    }
+  }
+}

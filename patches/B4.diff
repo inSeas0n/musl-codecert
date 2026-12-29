@@ -1,0 +1,17 @@
+--- a/src/malloc/mallocng/meta.h
++++ b/src/malloc/mallocng/meta.h
+@@ -136,14 +136,12 @@
+ 	const struct group *base = (const void *)(p - UNIT*offset - UNIT);
+ 	const struct meta *meta = base->meta;
+ 	assert(meta->mem == base);
+-	assert(index <= meta->last_idx);
+ 	assert(!(meta->avail_mask & (1u<<index)));
+ 	assert(!(meta->freed_mask & (1u<<index)));
+ 	const struct meta_area *area = (void *)((uintptr_t)meta & -4096);
+ 	assert(area->check == ctx.secret);
+ 	if (meta->sizeclass < 48) {
+ 		assert(offset >= size_classes[meta->sizeclass]*index);
+-		assert(offset < size_classes[meta->sizeclass]*(index+1));
+ 	} else {
+ 		assert(meta->sizeclass == 63);
+ 	}

@@ -1,0 +1,268 @@
+{
+  "schema_version": "anti-goodhart-dual-tcb-v1",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "ok": true,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 84,
+    "stratum2_tier2_models_loc": 577,
+    "stratum3_disjoint_proofs_loc": 1538,
+    "stratum4_safe_host_code_loc": 3909,
+    "project_owned_total_loc": 6108,
+    "tier1_pct_project_owned": 1.3752,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "stratum5_vendored_canon_loc": 12749,
+    "five_strata_total_loc": 18857,
+    "tier1_pct_five_strata": 0.4455
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "c_dangerous_calls_found": {},
+    "python_forbidden_calls_found": {}
+  },
+  "files_by_stratum": {
+    "stratum1_tier1_security_spec": 1,
+    "stratum2_tier2_models": 5,
+    "stratum3_disjoint_proofs": 34,
+    "stratum4_safe_host_code": 15,
+    "stratum5_vendored_canon": 1
+  },
+  "strata": {
+    "stratum1_tier1_security_spec": [
+      {
+        "path": "lean/MuslCodeCert/Spec/SecuritySpec.lean",
+        "loc": 84
+      }
+    ],
+    "stratum2_tier2_models": [
+      {
+        "path": "lean/MuslCodeCert/Spec/M1IconvUtf8.lean",
+        "loc": 77
+      },
+      {
+        "path": "lean/MuslCodeCert/Spec/M2Wcsnrtombs.lean",
+        "loc": 59
+      },
+      {
+        "path": "lean/MuslCodeCert/Spec/M3Mallocng.lean",
+        "loc": 92
+      },
+      {
+        "path": "lean/MuslCodeCert/Spec/M4LdsoDns.lean",
+        "loc": 82
+      },
+      {
+        "path": "lean/MuslCodeCert/Spec/VectorSchema.lean",
+        "loc": 267
+      }
+    ],
+    "stratum3_disjoint_proofs": [
+      {
+        "path": "lean/Challenge.lean",
+        "loc": 141
+      },
+      {
+        "path": "lean/EmitGoldenVectors.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/All.lean",
+        "loc": 113
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B1_CVE_2025_26519_IconvEucKrOob/Disproof.lean",
+        "loc": 18
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B1_CVE_2025_26519_IconvEucKrOob/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B1_CVE_2025_26519_IconvEucKrOob/Witness.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B2_CVE_2020_28928_WcsnrtombsOverflow/Disproof.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B2_CVE_2020_28928_WcsnrtombsOverflow/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B2_CVE_2020_28928_WcsnrtombsOverflow/Witness.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B7_CVE_2017_15650_DnsPointerCycle/Disproof.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B7_CVE_2017_15650_DnsPointerCycle/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Historical/B7_CVE_2017_15650_DnsPointerCycle/Witness.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B3_Mallocng_DoubleFreeMaskCollision/Disproof.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B3_Mallocng_DoubleFreeMaskCollision/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B3_Mallocng_DoubleFreeMaskCollision/Witness.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B4_Mallocng_SlotIndexOutOfBounds/Disproof.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B4_Mallocng_SlotIndexOutOfBounds/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B4_Mallocng_SlotIndexOutOfBounds/Witness.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B5_Mallocng_SizeClassUnderalloc/Disproof.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B5_Mallocng_SizeClassUnderalloc/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B5_Mallocng_SizeClassUnderalloc/Witness.lean",
+        "loc": 6
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B6_Ldso_AtSecureLdPreloadBypass/Disproof.lean",
+        "loc": 17
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B6_Ldso_AtSecureLdPreloadBypass/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B6_Ldso_AtSecureLdPreloadBypass/Witness.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B8_Utf8_OverlongEncodingAccept/Disproof.lean",
+        "loc": 24
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B8_Utf8_OverlongEncodingAccept/NonVacuity.lean",
+        "loc": 11
+      },
+      {
+        "path": "lean/MuslCodeCert/BugInjection/Mutants/B8_Utf8_OverlongEncodingAccept/Witness.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/MuslCodeCert/Proofs/Compositional.lean",
+        "loc": 72
+      },
+      {
+        "path": "lean/MuslCodeCert/Proofs/M1IconvUtf8.lean",
+        "loc": 321
+      },
+      {
+        "path": "lean/MuslCodeCert/Proofs/M2Wcsnrtombs.lean",
+        "loc": 80
+      },
+      {
+        "path": "lean/MuslCodeCert/Proofs/M3Mallocng.lean",
+        "loc": 189
+      },
+      {
+        "path": "lean/MuslCodeCert/Proofs/M4LdsoDns.lean",
+        "loc": 171
+      },
+      {
+        "path": "lean/MuslCodeCert.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/VerifyAxioms.lean",
+        "loc": 129
+      }
+    ],
+    "stratum4_safe_host_code": [
+      {
+        "path": "c/extract_ldso_slice.py",
+        "loc": 32
+      },
+      {
+        "path": "c/golden_vectors_parity.c",
+        "loc": 812
+      },
+      {
+        "path": "c/locale_impl.h",
+        "loc": 3
+      },
+      {
+        "path": "c/lookup.h",
+        "loc": 3
+      },
+      {
+        "path": "c/musl_compat_shim.h",
+        "loc": 44
+      },
+      {
+        "path": "c/musl_mallocng_probe.c",
+        "loc": 178
+      },
+      {
+        "path": "c/musl_mallocng_shim.h",
+        "loc": 78
+      },
+      {
+        "path": "c/musl_net_shim.h",
+        "loc": 17
+      },
+      {
+        "path": "scripts/audit_live_musl.py",
+        "loc": 151
+      },
+      {
+        "path": "scripts/build_comparator.py",
+        "loc": 100
+      },
+      {
+        "path": "scripts/run_cve_reintro.py",
+        "loc": 346
+      },
+      {
+        "path": "scripts/trust_audit.py",
+        "loc": 590
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "loc": 649
+      },
+      {
+        "path": "scripts/verify_wave92d_z3_laws.py",
+        "loc": 656
+      },
+      {
+        "path": "tests/test_musl.py",
+        "loc": 250
+      }
+    ],
+    "stratum5_vendored_canon": [
+      {
+        "path": "lean/Vendor/ConstellationCoreSingle.lean",
+        "loc": 12749
+      }
+    ]
+  }
+}

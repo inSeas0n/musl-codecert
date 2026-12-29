@@ -1,0 +1,17 @@
+# MuslCodeCert — Pure-Init Lean 4.37.0 & C11 ASan/UBSan Verification of musl libc v1.2.6
+> Real-code formal verification and 8/8 BugInjection campaign targeting musl v1.2.6 (commit 9fa28ece75d8a2191de7c5bb53bed224c5947417, MIT; bit-exact across 2,660 files with musl-1.2.6.tar.gz), consuming verbatim ConstellationCore v2.10.0 (MemLayout, ByteSec, CertComb, WireJson).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh) (Antigravity). Independent personal research; not affiliated with musl libc, Rich Felker, Google, DeepMind, or Alphabet.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 41 positive modules (40 project + 1 vendored `ConstellationCoreSingle.lean` v2.10.0, 100/100 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 64 audited project public theorems (49 `[]`, 15 `[propext]`, 0 Classical.choice, 0 Quot.sound)
+- Palomar `lean/Challenge.lean`: 18 `example`s, 34 `#guard_msgs` pins (21 `[]`, 13 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin); Kernel #6 `PASS_TRUSTED_CLOSURE` (0 smuggled); Kernel #7 `QED_LEAF` (0 violations)
+- Live gcc 13.3.0 C11 ASan+UBSan parity: 160/160 vectors (80 accept / 80 reject, `r = 1.0`, 0 sanitizer errors, `CLEAR_PUBLIC_PATCHED_UPSTREAM`, `auto_embargo_latched = false`)
+- `BugInjection/` & TempDir CVE-reintro: 8/8 disproved (`0 sorry`, `[]`) & 8/8 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`, zero-lock WSL2 tar transport)
+- Anti-Goodhart Dual TCB (56 files): Tier-1 84 LOC (`1.3752% <= 5.00%` of 6,108 project LOC) + Tier-2 577 + Proofs 1,538 + Host 3,909 = 6,108; + 12,749 vendor excluded = 18,857 full (`0.4455%`)
+- Controls & Pre-Lock: 8/8 lowercase `lean/neg/neg_*.lean` fail (`rc = 1`); 16/16 `trust_audit` self-tests; 12/12 Z3 UNSAT laws (60/60 guard-drop SAT, 0 Implies); 14 pinned upstream files
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/MuslCodeCert/Spec/SecuritySpec.lean`: Palomar pins (18 examples, 34 pins) & 84-LOC Tier-1 spec (`B1`-`B8`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / boundary audit
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & musl disclosure policy

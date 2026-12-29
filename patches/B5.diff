@@ -1,0 +1,10 @@
+--- a/src/malloc/mallocng/meta.h
++++ b/src/malloc/mallocng/meta.h
+@@ -228,7 +228,6 @@
+ 	n++;
+ 	int i = (28-a_clz_32(n))*4 + 8;
+ 	if (n>size_classes[i+1]) i+=2;
+-	if (n>size_classes[i]) i++;
+ 	return i;
+ }
+ 

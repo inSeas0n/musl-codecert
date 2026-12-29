@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use MuslCodeCert or its BugInjection disproof and C11 ASan+UBSan parity suite, please cite it as below."
+title: "MuslCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for musl libc (v1.2.6)"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: "MIT"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "musl"
+  - "libc"
+  - "mallocng"
+  - "iconv"
+  - "C11"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "AddressSanitizer"
+  - "UndefinedBehaviorSanitizer"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting musl v1.2.6 (commit
+  9fa28ece75d8a2191de7c5bb53bed224c5947417, MIT License, bit-exact across 2,660 files against
+  musl-1.2.6.tar.gz) across eight security invariants (B1-B8) spanning iconv EUC-KR to UTF-8
+  (CVE-2025-26519), wcsnrtombs capacity bounds (CVE-2020-28928), mallocng bitmask/slot/size-class
+  safety, ldso AT_SECURE env scrubbing, DNS compression/RDATA bounds (CVE-2017-15650), and RFC 3629
+  UTF-8 canonicality. Consumes verbatim ConstellationCore v2.10.0 (MemLayout, ByteSec, CertComb,
+  WireJson), proves 64 audited project-owned public theorems (49 zero-axiom [], 15 [propext],
+  0 Classical.choice, 0 Quot.sound), restates 18 Challenge.lean examples with 34 #guard_msgs pins
+  replayed across 5/5 independent Lean 4 kernels plus Kernel #6 PASS_TRUSTED_CLOSURE (0 smuggled)
+  and Kernel #7 QED_LEAF (0 violations), refutes 8/8 lowercase negative controls, verifies 160/160
+  live gcc 13.3.0 C11 ASan+UBSan differential parity vectors (r = 1.0, 0 sanitizer errors,
+  CLEAR_PUBLIC_PATCHED_UPSTREAM, auto_embargo_latched = false), catches 8/8 isolated TempDir
+  CVE/mutant reversions (live_repo_unchanged = true), and enforces an Anti-Goodhart Dual-TCB Tier-1
+  specification boundary of 1.3752% (84 / 6,108 project-owned LOC; 0.4455% across 18,857 full-repo
+  LOC excluding 12,749 LOC vendored canon). Independent personal research by Jordan D. Endres with
+  AI assistance from Gemini 4 Neon (XHigh) (Antigravity); not affiliated with, endorsed by, or
+  sponsored by the musl libc project, Rich Felker, Google LLC, Google DeepMind, or Alphabet Inc.

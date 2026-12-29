@@ -1,0 +1,51 @@
+{
+  "title": "MuslCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for musl libc (v1.2.6)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>musl</code> pinned read-only at tag <code>v1.2.6</code> (commit <code>9fa28ece75d8a2191de7c5bb53bed224c5947417</code>, MIT License, bit-exact across 2,660 files with <code>musl-1.2.6.tar.gz</code>). Consuming verbatim vendored <code>ConstellationCore v2.10.0</code> (<code>MemLayout</code>, <code>ByteSec</code>, <code>CertComb</code>, <code>WireJson</code>), <code>MuslCodeCert</code> formalizes eight security invariants (<code>B1</code>–<code>B8</code>) across <code>iconv</code>, <code>wcsnrtombs</code>, <code>mallocng</code>, <code>ldso</code> <code>AT_SECURE</code>, DNS expansion/parsing, and UTF-8 canonical decoding.</p><p>Across 41 positive Pure-<code>Init</code> Lean modules (40 project-owned + 1 vendored <code>ConstellationCoreSingle.lean</code>, 100/100 Lake jobs), the campaign proves <strong>64</strong> audited project-owned public theorems (<strong>49</strong> zero-axiom <code>[]</code>, <strong>15</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>18</strong> anonymous headline restatements with <strong>34</strong> <code>#guard_msgs</code> pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), Kernel #6 <code>PASS_TRUSTED_CLOSURE</code> (0 smuggled), Kernel #7 <code>QED_LEAF</code> (0 violations), <strong>8/8</strong> lowercase negative controls, <strong>160/160</strong> live <code>gcc 13.3.0</code> C11 ASan+UBSan parity vectors (<code>r = 1.0</code>, 0 sanitizer errors, <code>CLEAR_PUBLIC_PATCHED_UPSTREAM</code>), and <strong>8/8</strong> isolated <code>TemporaryDirectory()</code> CVE/mutant reintroduction catches (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB places Tier-1 specifications at <strong>1.3752%</strong> (84 / 6,108 project-owned LOC; 18,857 full-repo LOC excluding 12,749 LOC vendored canon, full-repo ratio 0.4455%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh) (Antigravity). Not affiliated with, endorsed by, or sponsored by the musl libc project, Rich Felker, Google LLC, Google DeepMind, or Alphabet Inc.</p>",
+  "keywords": [
+    "musl",
+    "libc",
+    "mallocng",
+    "iconv",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25482274",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://musl.libc.org/",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

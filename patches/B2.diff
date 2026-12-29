@@ -1,0 +1,10 @@
+--- a/src/multibyte/wcsnrtombs.c
++++ b/src/multibyte/wcsnrtombs.c
+@@ -16,7 +16,6 @@
+ 		}
+ 		if (dst) {
+ 			if (n<MB_LEN_MAX) {
+-				if (l>n) break;
+ 				memcpy(dst, tmp, l);
+ 			}
+ 			dst += l;

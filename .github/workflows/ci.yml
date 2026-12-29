@@ -1,0 +1,98 @@
+name: MuslCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  hygiene-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings, zero BOM, and SHA256SUMS.txt integrity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          bad_cr, bad_bom = [], []
+          for rel in files:
+              raw = open(rel, "rb").read()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  bad_bom.append(rel)
+              if b"\r" in raw:
+                  bad_cr.append(rel)
+          if bad_bom or bad_cr:
+              print("BOM:", bad_bom, "CR:", bad_cr)
+              sys.exit(1)
+          print(f"LF/no-BOM verified across {len(files)} tracked files.")
+          PY
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 tower, VerifyAxioms, EmitGoldenVectors & 8/8 neg/ rejections
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+  c11-asan-ubsan-parity-and-pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install gcc, make, elan (Lean 4.37.0), pytest, and ruff
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc make
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --quiet pytest ruff
+
+      - name: Shallow-clone pinned musl v1.2.6 (9fa28ece75d8)
+        run: |
+          set -euo pipefail
+          mkdir -p third_party
+          git clone --depth 1 --branch v1.2.6 https://github.com/kraj/musl.git third_party/musl
+          test "$(git -C third_party/musl rev-parse HEAD)" = "9fa28ece75d8a2191de7c5bb53bed224c5947417"
+
+      - name: Build Lean, run 160/160 C11 ASan+UBSan parity, 8/8 CVE-reintro, verify_all --strict, ruff & pytest
+        run: |
+          set -euo pipefail
+          (cd lean && lake build)
+          make -C c test_asan
+          python3 scripts/run_cve_reintro.py --write /tmp/ci_cve_reintro.json
+          python3 scripts/audit_live_musl.py --repo . --pretty
+          python3 scripts/trust_audit.py self-test --pretty
+          python3 scripts/verify_all.py --strict
+          ruff check scripts/ tests/ c/extract_ldso_slice.py
+          python3 -m pytest tests/ -v -p no:cacheprovider

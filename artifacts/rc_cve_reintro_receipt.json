@@ -1,0 +1,147 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "musl-codecert",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "B1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_ICONV_EUCKR_OOB",
+        "WITNESS_MUSL_ICONV_EUCKR_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_ICONV_EUCKR_OOB', 'WITNESS_MUSL_ICONV_EUCKR_OOB']",
+      "stdout_tail": "",
+      "stderr_tail": "k right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==<pid>==ABORTING\nWITNESS_MUSL_ICONV_EUCKR_OOB"
+    },
+    {
+      "case_id": "B2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_WCSNRTOMBS_OOB",
+        "WITNESS_MUSL_WCSNRTOMBS_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_WCSNRTOMBS_OOB', 'WITNESS_MUSL_WCSNRTOMBS_OOB']",
+      "stdout_tail": "",
+      "stderr_tail": "ck right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==<pid>==ABORTING\nWITNESS_MUSL_WCSNRTOMBS_OOB"
+    },
+    {
+      "case_id": "B3",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_MALLOCNG_DOUBLE_FREE",
+        "WITNESS_MUSL_MALLOCNG_DOUBLE_FREE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_MALLOCNG_DOUBLE_FREE', 'WITNESS_MUSL_MALLOCNG_DOUBLE_FREE']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_MUSL_MALLOCNG_DOUBLE_FREE"
+    },
+    {
+      "case_id": "B4",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_MALLOCNG_SLOT_OOB",
+        "WITNESS_MUSL_MALLOCNG_SLOT_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_MALLOCNG_SLOT_OOB', 'WITNESS_MUSL_MALLOCNG_SLOT_OOB']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_MUSL_MALLOCNG_SLOT_OOB"
+    },
+    {
+      "case_id": "B5",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_MALLOCNG_UNDERALLOC",
+        "WITNESS_MUSL_MALLOCNG_UNDERALLOC"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_MALLOCNG_UNDERALLOC', 'WITNESS_MUSL_MALLOCNG_UNDERALLOC']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_MUSL_MALLOCNG_UNDERALLOC"
+    },
+    {
+      "case_id": "B6",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_ATSECURE_BYPASS",
+        "WITNESS_MUSL_ATSECURE_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_ATSECURE_BYPASS', 'WITNESS_MUSL_ATSECURE_BYPASS']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_MUSL_ATSECURE_BYPASS"
+    },
+    {
+      "case_id": "B7",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_DNS_PTR_CYCLE",
+        "WITNESS_MUSL_DNS_PTR_CYCLE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_DNS_PTR_CYCLE', 'WITNESS_MUSL_DNS_PTR_CYCLE']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_MUSL_DNS_PTR_CYCLE"
+    },
+    {
+      "case_id": "B8",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_MUSL_UTF8_OVERLONG",
+        "WITNESS_MUSL_UTF8_OVERLONG"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_MUSL_UTF8_OVERLONG', 'WITNESS_MUSL_UTF8_OVERLONG']",
+      "stdout_tail": "",
+      "stderr_tail": "WITNESS_MUSL_UTF8_OVERLONG"
+    }
+  ],
+  "generated_utc": "2026-12-29T16:28:38Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

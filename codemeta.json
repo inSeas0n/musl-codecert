@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "MuslCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for musl libc (v1.2.6)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "license": "https://spdx.org/licenses/MIT",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "C11",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + gcc 13.3.0 C11 (ASan+UBSan) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "musl",
+    "libc",
+    "mallocng",
+    "iconv",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and C11 ASan+UBSan BugInjection suite for musl v1.2.6 (commit 9fa28ece75d8a2191de7c5bb53bed224c5947417, MIT), consuming ConstellationCore v2.10.0: 64 project-owned public theorems (49 zero-axiom, 15 [propext]), 18 Challenge.lean examples / 34 axiom pins (5/5 Palomar kernels, Kernel #6 PASS_TRUSTED_CLOSURE, Kernel #7 QED_LEAF), 160/160 live gcc 13.3.0 parity vectors (r = 1.0, 0 sanitizer errors), 8/8 isolated TempDir CVE/mutant catches, 8/8 lowercase neg/ rejections, and 1.3752% Tier-1 Dual-TCB (84 / 6,108 project LOC; 18,857 full-repo LOC, 0.4455%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh) (Antigravity); not affiliated with musl libc, Rich Felker, Google LLC, Google DeepMind, or Alphabet Inc."
+}

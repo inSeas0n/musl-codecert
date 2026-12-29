@@ -1,0 +1,86 @@
+{
+  "schema_version": "musl-live-audit-v1",
+  "project": "MuslCodeCert",
+  "upstream_repo": "https://github.com/kraj/musl",
+  "upstream_official": "https://musl.libc.org/",
+  "upstream_tag": "v1.2.6",
+  "upstream_commit": "9fa28ece75d8a2191de7c5bb53bed224c5947417",
+  "head_verified": true,
+  "pinned_files_verified": 14,
+  "pinned_files_total": 14,
+  "fixes_verified_present": 8,
+  "fixes_total": 8,
+  "parity_receipt_clean": true,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "disclosure_contact": "security@musl.libc.org",
+  "disclosure_list": "https://www.openwall.com/lists/musl/",
+  "defects": [],
+  "cases": [
+    {
+      "case_id": "B1",
+      "advisory_id": "CVE-2025-26519",
+      "target_file": "src/locale/iconv.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B2",
+      "advisory_id": "CVE-2020-28928",
+      "target_file": "src/multibyte/wcsnrtombs.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B3",
+      "advisory_id": "MUTANT-MALLOCNG-DOUBLE-FREE",
+      "target_file": "src/malloc/mallocng/meta.h",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B4",
+      "advisory_id": "MUTANT-MALLOCNG-SLOT-OOB",
+      "target_file": "src/malloc/mallocng/meta.h",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B5",
+      "advisory_id": "MUTANT-MALLOCNG-UNDERALLOC",
+      "target_file": "src/malloc/mallocng/meta.h",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B6",
+      "advisory_id": "MUTANT-LDSO-ATSECURE-BYPASS",
+      "target_file": "ldso/dynlink.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B7",
+      "advisory_id": "CVE-2017-15650",
+      "target_file": "src/network/dn_expand.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    },
+    {
+      "case_id": "B8",
+      "advisory_id": "MUTANT-UTF8-OVERLONG",
+      "target_file": "src/multibyte/mbrtowc.c",
+      "guard_anchor_present": true,
+      "revert_diff_applies_cleanly": true,
+      "status": "PATCHED_UPSTREAM"
+    }
+  ]
+}

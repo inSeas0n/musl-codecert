@@ -1,0 +1,244 @@
+{
+  "schema_version": "musl-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/kraj/musl",
+  "upstream_tag": "v1.2.6",
+  "upstream_commit": "9fa28ece75d8a2191de7c5bb53bed224c5947417",
+  "language": "c",
+  "compiler": "WSL2 Ubuntu gcc 13.3.0 -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer",
+  "patch_cwd": "third_party/musl",
+  "verifier_cwd": ".",
+  "timeout_sec": 120,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean",
+    "tests",
+    "c/build"
+  ],
+  "cases": [
+    {
+      "case_id": "B1",
+      "id": "B1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-26519",
+      "target_file": "src/locale/iconv.c",
+      "target_files": [
+        "src/locale/iconv.c"
+      ],
+      "description": "Revert CVE-2025-26519 EUC-KR bounds and UTF-8 k>4 guard in src/locale/iconv.c.",
+      "patch": "patches/B1.diff",
+      "patch_sha256": "d9245b5a28f4e0fc1f091ed88c6ddc62cdc05d618e617eff8b20c04d9bc71759",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B1"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Historical.B1_CVE_2025_26519_IconvEucKrOob.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_ICONV_EUCKR_OOB",
+      "expected_tokens": [
+        "WITNESS_MUSL_ICONV_EUCKR_OOB"
+      ]
+    },
+    {
+      "case_id": "B2",
+      "id": "B2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2020-28928",
+      "target_file": "src/multibyte/wcsnrtombs.c",
+      "target_files": [
+        "src/multibyte/wcsnrtombs.c"
+      ],
+      "description": "Revert CVE-2020-28928 if (l>n) break; capacity guard in src/multibyte/wcsnrtombs.c.",
+      "patch": "patches/B2.diff",
+      "patch_sha256": "65fae61fac2fd42c6ea7458be4192a9c9a4c854b058fad72b8a3683ec10bf439",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B2"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Historical.B2_CVE_2020_28928_WcsnrtombsOverflow.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_WCSNRTOMBS_OOB",
+      "expected_tokens": [
+        "WITNESS_MUSL_WCSNRTOMBS_OOB"
+      ]
+    },
+    {
+      "case_id": "B3",
+      "id": "B3",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "MUTANT-MALLOCNG-DOUBLE-FREE",
+      "target_file": "src/malloc/mallocng/meta.h",
+      "target_files": [
+        "src/malloc/mallocng/meta.h",
+        "src/malloc/mallocng/free.c"
+      ],
+      "description": "Revert freed_mask double-free assertions in src/malloc/mallocng/{meta.h,free.c}.",
+      "patch": "patches/B3.diff",
+      "patch_sha256": "827fdb0da747f257a6bf96cf5c544d96800258f3511b28ebbd3fa4bfc2aca554",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B3"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Mutants.B3_Mallocng_DoubleFreeMaskCollision.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_MALLOCNG_DOUBLE_FREE",
+      "expected_tokens": [
+        "WITNESS_MUSL_MALLOCNG_DOUBLE_FREE"
+      ]
+    },
+    {
+      "case_id": "B4",
+      "id": "B4",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "MUTANT-MALLOCNG-SLOT-OOB",
+      "target_file": "src/malloc/mallocng/meta.h",
+      "target_files": [
+        "src/malloc/mallocng/meta.h"
+      ],
+      "description": "Revert slot index <= last_idx and upper offset assertions in src/malloc/mallocng/meta.h.",
+      "patch": "patches/B4.diff",
+      "patch_sha256": "b4a1d7ef727c5523334b832ca085d2452d67eb0db3a41dc88afa486dfbb94ed8",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B4"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Mutants.B4_Mallocng_SlotIndexOutOfBounds.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_MALLOCNG_SLOT_OOB",
+      "expected_tokens": [
+        "WITNESS_MUSL_MALLOCNG_SLOT_OOB"
+      ]
+    },
+    {
+      "case_id": "B5",
+      "id": "B5",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "MUTANT-MALLOCNG-UNDERALLOC",
+      "target_file": "src/malloc/mallocng/meta.h",
+      "target_files": [
+        "src/malloc/mallocng/meta.h"
+      ],
+      "description": "Revert size_to_class upper step guard in src/malloc/mallocng/meta.h causing underallocation.",
+      "patch": "patches/B5.diff",
+      "patch_sha256": "a909ec63316c3f862acf295097f3fca913b9039598709d20fb71a77977dce7cd",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B5"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Mutants.B5_Mallocng_SizeClassUnderalloc.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_MALLOCNG_UNDERALLOC",
+      "expected_tokens": [
+        "WITNESS_MUSL_MALLOCNG_UNDERALLOC"
+      ]
+    },
+    {
+      "case_id": "B6",
+      "id": "B6",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "MUTANT-LDSO-ATSECURE-BYPASS",
+      "target_file": "ldso/dynlink.c",
+      "target_files": [
+        "ldso/dynlink.c"
+      ],
+      "description": "Revert !libc.secure guard on LD_LIBRARY_PATH and LD_PRELOAD in ldso/dynlink.c.",
+      "patch": "patches/B6.diff",
+      "patch_sha256": "9f5dab2fa32997d7eca65adad0a68e7dcc6ff38b8c6b967a5bfb65bbb2b5b4fd",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B6"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Mutants.B6_Ldso_AtSecureLdPreloadBypass.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_ATSECURE_BYPASS",
+      "expected_tokens": [
+        "WITNESS_MUSL_ATSECURE_BYPASS"
+      ]
+    },
+    {
+      "case_id": "B7",
+      "id": "B7",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2017-15650",
+      "target_file": "src/network/dn_expand.c",
+      "target_files": [
+        "src/network/dn_expand.c"
+      ],
+      "description": "Revert iteration bound i < end-base in src/network/dn_expand.c permitting DNS pointer cycles.",
+      "patch": "patches/B7.diff",
+      "patch_sha256": "f73838f2e55f7633a6736695f18b4cdbec764f274e8e450c8a735292118fe2b0",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B7"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Historical.B7_CVE_2017_15650_DnsPointerCycle.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_DNS_PTR_CYCLE",
+      "expected_tokens": [
+        "WITNESS_MUSL_DNS_PTR_CYCLE"
+      ]
+    },
+    {
+      "case_id": "B8",
+      "id": "B8",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "advisory_id": "MUTANT-UTF8-OVERLONG",
+      "target_file": "src/multibyte/mbrtowc.c",
+      "target_files": [
+        "src/multibyte/mbrtowc.c"
+      ],
+      "description": "Revert OOB(c,*s) canonical UTF-8 range guard in src/multibyte/mbrtowc.c.",
+      "patch": "patches/B8.diff",
+      "patch_sha256": "c8a4517bd33d9758553418b1300d2ea4bca880672a07bb8626a0d7357bdb3de1",
+      "patch_cwd": "third_party/musl",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "B8"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "MuslCodeCert.BugInjection.Mutants.B8_Utf8_OverlongEncodingAccept.buggy_not_safe",
+      "expected_witness_token": "WITNESS_MUSL_UTF8_OVERLONG",
+      "expected_tokens": [
+        "WITNESS_MUSL_UTF8_OVERLONG"
+      ]
+    }
+  ]
+}

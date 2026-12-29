@@ -1,0 +1,20 @@
+--- a/src/malloc/mallocng/meta.h
++++ b/src/malloc/mallocng/meta.h
+@@ -138,7 +138,6 @@
+ 	assert(meta->mem == base);
+ 	assert(index <= meta->last_idx);
+ 	assert(!(meta->avail_mask & (1u<<index)));
+-	assert(!(meta->freed_mask & (1u<<index)));
+ 	const struct meta_area *area = (void *)((uintptr_t)meta & -4096);
+ 	assert(area->check == ctx.secret);
+ 	if (meta->sizeclass < 48) {
+--- a/src/malloc/mallocng/free.c
++++ b/src/malloc/mallocng/free.c
+@@ -130,7 +130,6 @@
+ 		uint32_t freed = g->freed_mask;
+ 		uint32_t avail = g->avail_mask;
+ 		uint32_t mask = freed | avail;
+-		assert(!(mask&self));
+ 		if (!freed || mask+self==all) break;
+ 		if (!MT)
+ 			g->freed_mask = freed+self;

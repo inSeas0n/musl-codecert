@@ -1,0 +1,11 @@
+--- a/ldso/dynlink.c
++++ b/ldso/dynlink.c
+@@ -1818,7 +1818,7 @@
+ 		|| aux[AT_GID]!=aux[AT_EGID] || aux[AT_SECURE]);
+ 
+ 	/* Only trust user/env if kernel says we're not suid/sgid */
+-	if (!libc.secure) {
++	if (1 || !libc.secure) {
+ 		env_path = getenv("LD_LIBRARY_PATH");
+ 		env_preload = getenv("LD_PRELOAD");
+ 	}

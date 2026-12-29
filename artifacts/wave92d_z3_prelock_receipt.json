@@ -1,0 +1,391 @@
+{
+  "ablation_laws_all_sat": 12,
+  "canonical_sha256": "99910dbb0767943704bcc83fc7fc42edee3d5bf1affb5be6847134cc4da38f57",
+  "cuda_visible_devices": "-1",
+  "deterministic_ok": true,
+  "deterministic_verified": true,
+  "guards_dropped_sat": 60,
+  "guards_tested": 60,
+  "laws": [
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "CVE-2025-26519",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_usv_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_usv_max",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_not_surrogate",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_out_pos_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_cap_fit",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 5,
+      "law_id": "L1_Iconv_USV_Utf8Bounds",
+      "track": "MuslCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "CVE-2020-28928",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_dst_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_rem_in_lim",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_written_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_written_le_rem",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 4,
+      "law_id": "L2_Wcsnrtombs_RemCapacity",
+      "track": "MuslCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "musl-mallocng",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_idx_lt_count",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_count_le_32",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_disjoint_pre",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_not_avail",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_not_freed",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_cyclic_ok",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_stride_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_group_fit",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 8,
+      "law_id": "L3_Mallocng_DisjointMasks_SlotBounds",
+      "track": "MuslCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "CVE-2017-15650+AT_SECURE",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_at_secure",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_steps_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_pkt_bound",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_strict_back",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_next_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_steps_inv",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 6,
+      "law_id": "L4_AtSecure_And_DnsJumpFuel",
+      "track": "MuslCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "LDK-PR-5057",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_accepted",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_no_pending",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_acked_nonneg",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 3,
+      "law_id": "L5_CommitRollback_Monotone",
+      "track": "LdkCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "LDK-v0.2.9-BOLT3",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_revoked_broadcast",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_justice_active",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_htlc_monitored",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_local_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_htlc_pos",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 5,
+      "law_id": "L6_RevokedCommit_JusticeCoverage",
+      "track": "LdkCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "CVE-2021-41591..41593",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_cltv_margin",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_cltv_delta_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_htlc_cap",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_htlc_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_conservation",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_dust_nonneg",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_fee_nonneg",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 7,
+      "law_id": "L7_HtlcCltvDelta_DustConservation",
+      "track": "LdkCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "BOLT-8+BOLT-4",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_distinct_msgs",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_rotate1",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_rotate2",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_forwarded",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 4,
+      "law_id": "L8_Bolt8NonceRotation_SphinxHops",
+      "track": "LdkCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "Weng-Lin-2011",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_sigma_w_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_sigma_l_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_c_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_pw_lt_1",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_pl_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_equal_draw_prob",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_draw_prob_sum",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 7,
+      "law_id": "L9_WengLin_OrderMonotone_Symmetry",
+      "track": "OpenSkillCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "Weng-Lin-kappa-floor",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_kappa_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_use_floor",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 2,
+      "law_id": "L10_VarianceFloor_AntiCollapse",
+      "track": "OpenSkillCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "Glickman-2012-Glicko2",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_bracket_init",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_branch_rule",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_rd_cap",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_rd_pos",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 4,
+      "law_id": "L11_Glicko2_IllinoisBracket_RdCap",
+      "track": "OpenSkillCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    },
+    {
+      "all_single_guard_drops_sat": true,
+      "cve_or_ref": "arXiv:2507.01177",
+      "guard_drops": [
+        {
+          "dropped_guard": "g_a1_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_v1_pos",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_v_inc",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_a_inc",
+          "result": "SAT"
+        },
+        {
+          "dropped_guard": "g_guess_zero",
+          "result": "SAT"
+        }
+      ],
+      "guards_count": 5,
+      "law_id": "L12_DDM_AccuracyMonotone_GuessSep",
+      "track": "OpenSkillCodeCert",
+      "verdict": "PROVED_UNSAT",
+      "z3_ast_implies": 0
+    }
+  ],
+  "laws_proved_unsat": 12,
+  "laws_total": 12,
+  "ok": true,
+  "ollama_cpu_only_verified": true,
+  "python_ast_implies": 0,
+  "schema_version": "wave92d-z3-prelock-v1",
+  "total_z3_ast_implies": 0,
+  "z3_version": "5.4.1"
+}
